@@ -12,6 +12,7 @@ import json, os, sys, re, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
 BASE = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/"
+STN_BASE = "https://apis.data.go.kr/B552584/MsrstnInfoInqireSvc/"
 KST = timezone(timedelta(hours=9))
 
 # 예보(informGrade)에 쓰이는 이름 → 사이트의 19개 권역 이름
@@ -23,7 +24,7 @@ SIDO_TO_REGIONS = {"경기": ["경기북부", "경기남부"], "강원": ["강�
 GRADE = {"좋음": 1, "보통": 2, "나쁨": 3, "매우나쁨": 4}
 
 
-def call(op, params, mock=None):
+def call(op, params, mock=None, base=BASE, fatal=True):
     if mock:  # 테스트: mock_dir/<op>.json
         with open(os.path.join(mock, op + ".json"), encoding="utf-8") as f:
             return json.load(f)
@@ -33,10 +34,10 @@ def call(op, params, mock=None):
     q = urllib.parse.urlencode({**params, "serviceKey": key, "returnType": "json"})
     raw = None
     for attempt in range(1, 4):  # 서버가 느릴 때를 대비해 최대 3번, 각 90초까지 기다림
-        for base in (BASE, BASE.replace("https://", "http://")):
+        for b in (base, base.replace("https://", "http://")):
             try:
-                print(f"{op} 요청 중... ({attempt}번째, {base.split(':')[0]})", flush=True)
-                with urllib.request.urlopen(base + op + "?" + q, timeout=90) as r:
+                print(f"{op} 요청 중... ({attempt}번째, {b.split(':')[0]})", flush=True)
+                with urllib.request.urlopen(b + op + "?" + q, timeout=90) as r:
                     raw = r.read().decode("utf-8")
                 break
             except (TimeoutError, urllib.error.URLError, OSError) as e:
@@ -45,13 +46,22 @@ def call(op, params, mock=None):
             break
         time.sleep(10)
     if raw is None:
+        if not fatal:
+            print(f"{op}: 응답 없음(건너뜀)", file=sys.stderr)
+            return None
         sys.exit(f"{op}: 서버가 3번 모두 응답하지 않았습니다. 잠시 후 다시 실행하거나, 인증키가 활성화됐는지 확인하세요.")
     try:
         data = json.loads(raw)
     except json.JSONDecodeError:  # 키 오류 등은 XML 로 옴
+        if not fatal:
+            print(f"{op}: JSON 이 아닌 응답(건너뜀)\n{raw[:300]}", file=sys.stderr)
+            return None
         sys.exit(f"{op}: JSON 이 아닌 응답\n{raw[:500]}")
     head = data["response"]["header"]
     if head.get("resultCode") != "00":
+        if not fatal:
+            print(f"{op}: {head}(건너뜀)", file=sys.stderr)
+            return None
         sys.exit(f"{op}: {head}")
     return data
 
@@ -154,6 +164,21 @@ def model():
             "r": {p[0]: [rnd(a[i]["hourly"]["pm10"]), rnd(a[i]["hourly"]["pm2_5"])] for i, p in enumerate(MODEL_PTS)}}
 
 
+def stations(mock):
+    """측정소 이름·주소·위경도. 측정소정보 API 활용신청이 필요하며, 실패해도 전체 작업은 계속합니다."""
+    data = call("getMsrstnList", {"numOfRows": 1000, "pageNo": 1, "ver": "1.1"}, mock, STN_BASE, fatal=False)
+    if not data:
+        return None
+    out = []
+    for r in items(data):
+        x, y = num(r.get("dmX")), num(r.get("dmY"))
+        if x is None or y is None:
+            continue
+        lon, lat = (x, y) if x > y else (y, x)  # 버전에 따라 순서가 바뀌므로 큰 값을 경도로
+        out.append([r.get("stationName"), (r.get("addr") or "").strip(), round(lon, 5), round(lat, 5)])
+    return out or None
+
+
 def main():
     mock = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == "--mock" else None
     out = {
@@ -168,6 +193,11 @@ def main():
     os.makedirs("data", exist_ok=True)
     with open("data/airkorea.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    st = stations(mock)
+    if st:
+        with open("data/stations.json", "w", encoding="utf-8") as f:
+            json.dump(st, f, ensure_ascii=False, separators=(",", ":"))
+        print("저장: data/stations.json |", len(st), "곳")
     m = None if mock else model()
     if m:
         with open("data/model.json", "w", encoding="utf-8") as f:
