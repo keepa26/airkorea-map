@@ -50,9 +50,26 @@ header h1{font-size:clamp(30px,5vw,48px)}
 header p{margin:6px 0 0;color:var(--acc);font-size:15px;font-weight:600;letter-spacing:.02em}
 .ctl{display:flex;flex-wrap:wrap;gap:8px}
 </style>
+<style>
+.find{position:relative;flex:1 1 260px;max-width:360px;display:flex;gap:6px}
+.find input{flex:1;font:inherit;font-size:16px;padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);min-height:40px}
+.find button{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;color:var(--leaf);white-space:nowrap;min-height:40px}
+#res{position:absolute;z-index:20;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:var(--land);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:340px;overflow:auto}
+#res li{padding:8px 10px;border-radius:10px;cursor:pointer}#res li:hover,#res li.on{background:var(--water)}
+#res li.none{cursor:default;color:var(--mut)}#res small{color:var(--mut);margin-left:6px}
+@media(max-width:1500px){.hdeco{display:none}}
+.spot{position:absolute;z-index:3;left:12px;top:12px;max-width:min(340px,70%);background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:10px 36px 10px 12px;font-size:14px;line-height:1.5}
+.spot .t{font-family:'Nanum Myeongjo',serif;font-weight:800;color:var(--leaf);font-size:17px}
+.spot .x{position:absolute;right:4px;top:4px;border:0;background:none;font-size:20px;width:32px;height:32px;color:var(--mut)}
+.gr{display:inline-block;padding:0 8px;border-radius:999px;color:#fff;font-size:12px;font-weight:700;line-height:18px}
+#stg circle{stroke:#fff;stroke-width:1;cursor:pointer}#stg circle.me{stroke:var(--acc);stroke-width:3}
+#map.faded>path{fill-opacity:.35}
+@media(max-width:860px){.find{max-width:none;flex-basis:100%}.mapbox{display:flex;flex-direction:column}.spot{position:relative!important;left:auto!important;top:auto!important;order:-1;margin:10px;max-width:none}}
+</style>
 <header>
  <div><h1>우리나라 미세먼지 예보</h1><p id="sub">19개 예보권역 · 에어코리아 공식 예보</p></div>
  <svg class="hdeco" viewBox="0 0 220 70" aria-hidden="true"><g filter="url(#wc)"><path d="M10.0 50.0L126.4 21.0" stroke="#6aa86a" stroke-width="1.6" fill="none"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(26.6 45.9) rotate(34) scale(0.57)" fill="url(#lg2)" opacity="0.85"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(43.3 41.7) rotate(-62) scale(0.55)" fill="url(#lg2)" opacity="0.85"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(59.9 37.6) rotate(34) scale(0.52)" fill="url(#lg2)" opacity="0.85"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(76.5 33.4) rotate(-62) scale(0.50)" fill="url(#lg2)" opacity="0.85"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(93.2 29.3) rotate(34) scale(0.47)" fill="url(#lg2)" opacity="0.85"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(109.8 25.1) rotate(-62) scale(0.45)" fill="url(#lg2)" opacity="0.85"/><circle cx="126.4" cy="21.0" r="4.2" fill="#2f6b45" opacity="0.9"/><ellipse cx="0" cy="-14.3" rx="8.3" ry="15.6" transform="translate(170 30) rotate(0)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-14.3" rx="8.3" ry="15.6" transform="translate(170 30) rotate(72)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-14.3" rx="8.3" ry="15.6" transform="translate(170 30) rotate(144)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-14.3" rx="8.3" ry="15.6" transform="translate(170 30) rotate(216)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-14.3" rx="8.3" ry="15.6" transform="translate(170 30) rotate(288)" fill="#7f9ce8" opacity=".78"/><circle cx="170.0" cy="30.0" r="4.7" fill="#3d56b8" opacity="0.95"/><ellipse cx="0" cy="-7.7" rx="4.5" ry="8.4" transform="translate(205 52) rotate(0)" fill="#e07aa0" opacity=".78"/><ellipse cx="0" cy="-7.7" rx="4.5" ry="8.4" transform="translate(205 52) rotate(60)" fill="#e07aa0" opacity=".78"/><ellipse cx="0" cy="-7.7" rx="4.5" ry="8.4" transform="translate(205 52) rotate(120)" fill="#e07aa0" opacity=".78"/><ellipse cx="0" cy="-7.7" rx="4.5" ry="8.4" transform="translate(205 52) rotate(180)" fill="#e07aa0" opacity=".78"/><ellipse cx="0" cy="-7.7" rx="4.5" ry="8.4" transform="translate(205 52) rotate(240)" fill="#e07aa0" opacity=".78"/><ellipse cx="0" cy="-7.7" rx="4.5" ry="8.4" transform="translate(205 52) rotate(300)" fill="#e07aa0" opacity=".78"/><circle cx="205.0" cy="52.0" r="2.5" fill="#b8325f" opacity="0.95"/></g></svg>
+ <div class="find"><input id="q" type="search" placeholder="읍면동 검색 (예: 효자동)" autocomplete="off" aria-label="읍면동 검색"><button id="loc">내 위치</button><ul id="res" hidden></ul></div>
  <div class="ctl">
   <div class="seg" role="group" aria-label="보기"><button data-m="fc">공식 예보</button><button data-m="rt">현재 측정</button><button data-m="md">시간별 모델</button></div>
   <div class="seg" role="group" aria-label="오염물질"><button id="b10">PM10</button><button id="b25">PM2.5</button></div>
@@ -86,7 +103,7 @@ main{max-width:1240px;margin:auto;padding:0 16px 24px;display:grid;grid-template
 <section>
  <div class="days" id="days" role="group" aria-label="날짜"></div>
  <div class="mapbox"><svg class="mdeco m-fl" viewBox="0 0 175 145" aria-hidden="true"><g filter="url(#wc)"><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(30.0 95.0) rotate(-30) scale(0.80)" fill="url(#lg2)" opacity="0.8"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(70.0 100.0) rotate(20) scale(0.70)" fill="url(#lg2)" opacity="0.8"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(95.0 70.0) rotate(-60) scale(0.65)" fill="url(#lg2)" opacity="0.8"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(20.0 60.0) rotate(200) scale(0.60)" fill="url(#lg2)" opacity="0.8"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(120.0 40.0) rotate(-20) scale(0.55)" fill="url(#lg2)" opacity="0.8"/><ellipse cx="0" cy="-25.3" rx="14.7" ry="27.6" transform="translate(55 60) rotate(0)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-25.3" rx="14.7" ry="27.6" transform="translate(55 60) rotate(60)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-25.3" rx="14.7" ry="27.6" transform="translate(55 60) rotate(120)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-25.3" rx="14.7" ry="27.6" transform="translate(55 60) rotate(180)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-25.3" rx="14.7" ry="27.6" transform="translate(55 60) rotate(240)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-25.3" rx="14.7" ry="27.6" transform="translate(55 60) rotate(300)" fill="#e58aa9" opacity=".78"/><circle cx="55.0" cy="60.0" r="8.3" fill="#b8325f" opacity="0.95"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(55 60) rotate(0)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(55 60) rotate(60)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(55 60) rotate(120)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(55 60) rotate(180)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(55 60) rotate(240)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(55 60) rotate(300)" fill="#f3b5c8" opacity=".78"/><circle cx="55.0" cy="60.0" r="4.0" fill="#b8325f" opacity="0.95"/><ellipse cx="0" cy="-16.5" rx="9.6" ry="18.0" transform="translate(118 88) rotate(0)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-16.5" rx="9.6" ry="18.0" transform="translate(118 88) rotate(72)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-16.5" rx="9.6" ry="18.0" transform="translate(118 88) rotate(144)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-16.5" rx="9.6" ry="18.0" transform="translate(118 88) rotate(216)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-16.5" rx="9.6" ry="18.0" transform="translate(118 88) rotate(288)" fill="#7f9ce8" opacity=".78"/><circle cx="118.0" cy="88.0" r="5.4" fill="#3d56b8" opacity="0.95"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(28 118) rotate(0)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(28 118) rotate(45)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(28 118) rotate(90)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(28 118) rotate(135)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(28 118) rotate(180)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(28 118) rotate(225)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(28 118) rotate(270)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-12.1" rx="7.0" ry="13.2" transform="translate(28 118) rotate(315)" fill="#f2b45a" opacity=".78"/><circle cx="28.0" cy="118.0" r="4.0" fill="#c0702a" opacity="0.95"/><ellipse cx="0" cy="-8.8" rx="5.1" ry="9.6" transform="translate(150 48) rotate(0)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-8.8" rx="5.1" ry="9.6" transform="translate(150 48) rotate(72)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-8.8" rx="5.1" ry="9.6" transform="translate(150 48) rotate(144)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-8.8" rx="5.1" ry="9.6" transform="translate(150 48) rotate(216)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-8.8" rx="5.1" ry="9.6" transform="translate(150 48) rotate(288)" fill="#e58aa9" opacity=".78"/><circle cx="150.0" cy="48.0" r="2.9" fill="#b8325f" opacity="0.95"/><circle cx="95.0" cy="30.0" r="3.5" fill="#2f6b45" opacity="0.9"/><circle cx="140.0" cy="110.0" r="3.0" fill="#2f6b45" opacity="0.9"/><circle cx="10.0" cy="30.0" r="3.0" fill="#2f6b45" opacity="0.9"/></g></svg><svg class="mdeco m-fl2" viewBox="0 0 175 145" aria-hidden="true"><g filter="url(#wc)"><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(120.0 60.0) rotate(200) scale(0.80)" fill="url(#lg2)" opacity="0.8"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(80.0 110.0) rotate(160) scale(0.70)" fill="url(#lg2)" opacity="0.8"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(150.0 100.0) rotate(230) scale(0.65)" fill="url(#lg2)" opacity="0.8"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(60.0 80.0) rotate(190) scale(0.60)" fill="url(#lg2)" opacity="0.8"/><path d="M0 0C7 -9 27 -10 38 0C27 10 7 9 0 0Z" transform="translate(30.0 120.0) rotate(150) scale(0.55)" fill="url(#lg2)" opacity="0.8"/><ellipse cx="0" cy="-24.2" rx="14.1" ry="26.4" transform="translate(110 85) rotate(0)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-24.2" rx="14.1" ry="26.4" transform="translate(110 85) rotate(72)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-24.2" rx="14.1" ry="26.4" transform="translate(110 85) rotate(144)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-24.2" rx="14.1" ry="26.4" transform="translate(110 85) rotate(216)" fill="#7f9ce8" opacity=".78"/><ellipse cx="0" cy="-24.2" rx="14.1" ry="26.4" transform="translate(110 85) rotate(288)" fill="#7f9ce8" opacity=".78"/><circle cx="110.0" cy="85.0" r="7.9" fill="#3d56b8" opacity="0.95"/><ellipse cx="0" cy="-17.6" rx="10.2" ry="19.2" transform="translate(55 100) rotate(0)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-17.6" rx="10.2" ry="19.2" transform="translate(55 100) rotate(60)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-17.6" rx="10.2" ry="19.2" transform="translate(55 100) rotate(120)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-17.6" rx="10.2" ry="19.2" transform="translate(55 100) rotate(180)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-17.6" rx="10.2" ry="19.2" transform="translate(55 100) rotate(240)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-17.6" rx="10.2" ry="19.2" transform="translate(55 100) rotate(300)" fill="#e58aa9" opacity=".78"/><circle cx="55.0" cy="100.0" r="5.8" fill="#b8325f" opacity="0.95"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(55 100) rotate(0)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(55 100) rotate(60)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(55 100) rotate(120)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(55 100) rotate(180)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(55 100) rotate(240)" fill="#f3b5c8" opacity=".78"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(55 100) rotate(300)" fill="#f3b5c8" opacity=".78"/><circle cx="55.0" cy="100.0" r="2.7" fill="#b8325f" opacity="0.95"/><ellipse cx="0" cy="-13.2" rx="7.7" ry="14.4" transform="translate(150 45) rotate(0)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-13.2" rx="7.7" ry="14.4" transform="translate(150 45) rotate(45)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-13.2" rx="7.7" ry="14.4" transform="translate(150 45) rotate(90)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-13.2" rx="7.7" ry="14.4" transform="translate(150 45) rotate(135)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-13.2" rx="7.7" ry="14.4" transform="translate(150 45) rotate(180)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-13.2" rx="7.7" ry="14.4" transform="translate(150 45) rotate(225)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-13.2" rx="7.7" ry="14.4" transform="translate(150 45) rotate(270)" fill="#f2b45a" opacity=".78"/><ellipse cx="0" cy="-13.2" rx="7.7" ry="14.4" transform="translate(150 45) rotate(315)" fill="#f2b45a" opacity=".78"/><circle cx="150.0" cy="45.0" r="4.3" fill="#c0702a" opacity="0.95"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(25 70) rotate(0)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(25 70) rotate(72)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(25 70) rotate(144)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(25 70) rotate(216)" fill="#e58aa9" opacity=".78"/><ellipse cx="0" cy="-8.2" rx="4.8" ry="9.0" transform="translate(25 70) rotate(288)" fill="#e58aa9" opacity=".78"/><circle cx="25.0" cy="70.0" r="2.7" fill="#b8325f" opacity="0.95"/><circle cx="85.0" cy="40.0" r="3.5" fill="#2f6b45" opacity="0.9"/><circle cx="160.0" cy="125.0" r="3.0" fill="#2f6b45" opacity="0.9"/><circle cx="15.0" cy="125.0" r="3.0" fill="#2f6b45" opacity="0.9"/></g></svg><svg id="map" viewBox="0 0 600 700" role="img" aria-label="권역별 등급 지도"></svg>
-  <div class="stamp" id="stamp"></div><div class="legend" id="legend"></div></div>
+  <div class="spot" id="spot" hidden></div><div class="stamp" id="stamp"></div><div class="legend" id="legend"></div></div>
  <div class="slider" id="slider"><button id="play" class="seg" style="padding:8px 14px;min-height:44px" aria-label="재생">▶</button><input id="hr" type="range" min="0" max="23" value="12" aria-label="시간"><span id="tlabel"></span></div>
  <div class="note" id="note"></div>
 </section>
@@ -123,7 +140,7 @@ footer a{color:inherit}
 </style>
 <footer>
  <p>공식 예보·현재 측정: 한국환경공단 <a href="https://www.airkorea.or.kr/">에어코리아</a> (<span id="akf"></span> 수집). 현재 측정값은 시도별 측정소 평균이라 경기(북부·남부), 강원(영서·영동), 전남·광주는 같은 값을 씁니다.</p>
- <p>시간별 모델: <a href="https://open-meteo.com/">Open-Meteo</a> Air Quality API, 원자료 Copernicus Atmosphere Monitoring Service(CAMS) 전지구 예측(<span id="snap"></span>, 해상도 약 45km). 등급 기준은 환경부 4단계이며, 데이터는 매시간 자동으로 갱신됩니다. 권역 경계: 통계청 2013 행정구역(southkorea-maps).</p>
+ <p>시간별 모델: <a href="https://open-meteo.com/">Open-Meteo</a> Air Quality API, 원자료 Copernicus Atmosphere Monitoring Service(CAMS) 전지구 예측(<span id="snap"></span>, 해상도 약 45km). 등급 기준은 환경부 4단계이며, 데이터는 매시간 자동으로 갱신됩니다. 권역 경계: 통계청 2013 행정구역(southkorea-maps). 읍면동 검색: 행정동 경계 2026-10-01 기준(vuski/admdongkor).</p>
 </footer>
 
 <style>
@@ -165,6 +182,9 @@ let AK,AQ=null;
 try{AK=await fetch('data/airkorea.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});AK.rt=AK.realtime}
 catch(e){$('sub').textContent='데이터를 불러오지 못했습니다. 첫 자동 갱신이 끝났는지 확인해 주세요.';return}
 try{AQ=await fetch('data/model.json',{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch(e){}
+let ST=null,UMD=null;
+try{ST=await fetch('data/stations.json',{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch(e){}
+try{UMD=await fetch('umd.json').then(r=>r.ok?r.json():null)}catch(e){}
 
 const ORDER=['서울','인천','경기북부','경기남부','강원영서','강원영동','충북','충남','대전','세종','전북','전남','광주','경북','대구','경남','울산','부산','제주'];
 const CUT={pm10:[30,80,150],pm25:[15,35,75]};
@@ -197,8 +217,8 @@ const P=([lo,la])=>[((lo-L0)*k*S).toFixed(1),((LA-la)*S).toFixed(1)];
 const pathD=g=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).map(p=>p.map(r=>'M'+r.map(P).join('L')+'Z').join('')).join('');
 const LP={'서울':[127.0,37.6],'인천':[126.55,37.45],'경기북부':[127.15,37.95],'경기남부':[127.3,37.15],'세종':[127.26,36.6],'대전':[127.42,36.33],'광주':[126.86,35.15],'대구':[128.6,35.85],'울산':[129.25,35.55],'부산':[129.03,35.2]};
 const svg=$('map');
-svg.innerHTML=GEO.features.map(f=>`<path data-r="${f.properties.name}" d="${pathD(f.geometry)}"></path>`).join('')+
- GEO.features.map(f=>{const n=f.properties.name,[x,y]=P(LP[n]||[f.properties.lon,f.properties.lat]);return `<text x="${x}" y="${y}">${n}</text><text class="v" data-v="${n}" x="${x}" y="${+y+15}"></text>`}).join('');
+svg.innerHTML=GEO.features.map(f=>`<path data-r="${f.properties.name}" d="${pathD(f.geometry)}"></path>`).join('')+'<g id="stg"></g>'+
+ GEO.features.map(f=>{const n=f.properties.name,[x,y]=P(LP[n]||[f.properties.lon,f.properties.lat]);return `<text x="${x}" y="${y}">${n}</text><text class="v" data-v="${n}" x="${x}" y="${+y+15}"></text>`}).join('')+'<g id="pin"></g>';
 const paths=[...svg.querySelectorAll('path')];
 paths.forEach(p=>p.addEventListener('click',()=>{sel=p.dataset.r;draw()}));
 document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;stop();draw()}));
@@ -206,6 +226,54 @@ $('b10').addEventListener('click',()=>{pol='pm10';draw()});$('b25').addEventList
 $('hr').addEventListener('input',e=>{hour=+e.target.value;draw()});
 function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='▶'}}
 $('play').addEventListener('click',()=>{if(timer)return stop();$('play').textContent='❚❚';timer=setInterval(()=>{hour++;if(hour>23){hour=0;mday=(mday+1)%ndays}draw()},600)});
+
+// ---- 읍면동 검색 · 측정소 ----
+const inRing=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const regionOf=(lo,la)=>{for(const f of GEO.features){const g=f.geometry;for(const p of(g.type==='Polygon'?[g.coordinates]:g.coordinates))if(inRing(lo,la,p[0]))return f.properties.name}
+ let b=null,bd=1e9;for(const f of GEO.features){const d=dist(lo,la,f.properties.lon,f.properties.lat);if(d<bd){bd=d;b=f.properties.name}}return b};
+const dist=(lo1,la1,lo2,la2)=>Math.hypot((lo1-lo2)*88.8,(la1-la2)*111);
+const RT={};for(const s of (AK.realtime.stations||[]))RT[s.name]=s;
+const STN=(ST||[]).map(([n,a,lo,la])=>({n,a,lo,la,v:RT[n],xy:P([lo,la])}));
+const has=s=>s.v&&(s.v.pm10!=null||s.v.pm25!=null);
+const gFor=(p,v)=>{if(v==null)return -1;const i=CUT[p].findIndex(c=>v<=c);return i<0?3:i};
+let spot=null;
+function nearest(lo,la){let b=null,bd=1e9;for(const s of STN)if(has(s)){const d=dist(lo,la,s.lo,s.la);if(d<bd){bd=d;b=s}}return b?{s:b,d:bd}:null}
+function choose(label,sub,lo,la){const r=regionOf(lo,la);spot={label,sub,lo,la,r,nr:nearest(lo,la)};sel=r;$('res').hidden=true;draw()}
+let hits=[],hi=0;
+function search(){const q=$('q').value.trim().replace(/\s+/g,' ');hits=[];hi=0;if(!q){$('res').hidden=true;return}
+ if(UMD){const a=[],b=[];for(const u of UMD){const full=u[1]+' '+u[0];if(u[0].startsWith(q))a.push(u);else if(full.includes(q))b.push(u)}
+  for(const u of a.concat(b).slice(0,8))hits.push({l:u[0],s:u[1],lo:u[2],la:u[3]})}
+ if(hits.length<8)for(const s of STN){if(s.n.includes(q)||s.a.includes(q)){hits.push({l:s.n+' 측정소',s:s.a,lo:s.lo,la:s.la});if(hits.length>=8)break}}
+ $('res').innerHTML=hits.length?hits.map((h,i)=>`<li data-i="${i}" class="${i===hi?'on':''}">${esc(h.l)}<small>${esc(h.s)}</small></li>`).join(''):'<li class="none">검색 결과가 없습니다</li>';
+ $('res').hidden=false;$('res').querySelectorAll('li[data-i]').forEach(li=>li.addEventListener('click',()=>pick(+li.dataset.i)))}
+function pick(i){const h=hits[i];if(!h)return;$('q').value=h.l;choose(h.l,h.s,h.lo,h.la)}
+$('q').addEventListener('input',search);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pick(hi)}else if(e.key==='Escape')$('res').hidden=true;
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!hits.length)return;hi=(hi+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;$('res').querySelectorAll('li').forEach((li,i)=>li.classList.toggle('on',i===hi))}});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('res').hidden=true});
+$('loc').addEventListener('click',()=>{const fail=m=>{spot={msg:m};draw()};
+ if(!navigator.geolocation)return fail('이 브라우저에서는 위치를 확인할 수 없습니다.');
+ $('loc').textContent='찾는 중…';
+ try{navigator.geolocation.getCurrentPosition(p=>{$('loc').textContent='내 위치';const lo=p.coords.longitude,la=p.coords.latitude;let sub='';
+  if(UMD){let b=null,bd=1e9;for(const u of UMD){const d=dist(lo,la,u[2],u[3]);if(d<bd){bd=d;b=u}}if(b)sub=b[1]+' '+b[0]+' 근처'}
+  choose('내 위치',sub,lo,la)},()=>{$('loc').textContent='내 위치';fail('위치 권한이 없어 현재 위치를 찾지 못했습니다. 읍면동 이름으로 검색해 보세요.')},{timeout:10000,maximumAge:600000})}
+ catch(e){$('loc').textContent='내 위치';fail('이 화면에서는 위치를 확인할 수 없습니다. 읍면동 이름으로 검색해 보세요.')}});
+function drawSpot(FD){
+ const box=$('spot');if(!spot){box.hidden=true;return}box.hidden=false;
+ let h='<button class="x" aria-label="닫기">×</button>';
+ if(spot.msg)h+=esc(spot.msg);
+ else{h+=`<span class="t">${esc(spot.label)}</span> <span class="muted">${esc(spot.sub)}</span><br>`;
+  if(spot.nr){const s=spot.nr.s,d=spot.nr.d,g10=gFor('pm10',s.v.pm10),g25=gFor('pm25',s.v.pm25);
+   h+=`가까운 측정소 <b>${esc(s.n)}</b> · ${d<1?'1km 이내':d.toFixed(1)+'km'} · ${esc(AK.realtime.time.slice(11))} 측정<br>PM10 <b>${s.v.pm10??'–'}</b>㎍ <span class="gr" style="background:${chip(g10)}">${g10<0?'자료 없음':GN[g10]}</span> · PM2.5 <b>${s.v.pm25??'–'}</b>㎍ <span class="gr" style="background:${chip(g25)}">${g25<0?'자료 없음':GN[g25]}</span><br>`}
+  else h+='<span class="muted">측정소 위치 정보가 아직 없어 현재 농도는 표시하지 않습니다.</span><br>';
+  h+=`${esc(spot.r)} 권역 ${pol==='pm10'?'PM10':'PM2.5'} 예보: `+FD.map(d=>{const t=fc(spot.r,d);return `${rel(d)} <span class="gr" style="background:${chip(gIdx(t))}">${t||'–'}</span>`}).join(' ')}
+ box.innerHTML=h;box.querySelector('.x').addEventListener('click',()=>{spot=null;draw()})}
+function drawStations(){
+ const g=$('stg'),me=spot&&spot.nr?spot.nr.s:null,show=mode==='rt';
+ svg.classList.toggle('faded',show&&STN.length>0);
+ g.innerHTML=STN.filter(s=>has(s)&&(show||s===me)).map(s=>{const v=s.v[pol],gr=gradeOf(v);return `<circle data-n="${STN.indexOf(s)}" cx="${s.xy[0]}" cy="${s.xy[1]}" r="${s===me?6:3.4}" class="${s===me?'me':''}" fill="${chip(gr)}"><title>${esc(s.n)} ${v??'–'}㎍/㎥</title></circle>`}).join('');
+ g.querySelectorAll('circle').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();const s=STN[+c.dataset.n];choose(s.n+' 측정소',s.a,s.lo,s.la)}));
+ $('pin').innerHTML=spot&&spot.lo!=null?(()=>{const[x,y]=P([spot.lo,spot.la]);return `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--acc)" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="3" fill="var(--acc)"/>`})():''}
 function chart(){
  if(!AQ)return;
  const c=$('chart'),W=c.clientWidth||400,H=c.clientHeight||160,s=series(sel),mx=Math.max(CUT[pol][1]+10,...s.filter(v=>v!=null))*1.1;
@@ -251,6 +319,7 @@ function draw(){
  $('thr').innerHTML='<th>권역</th>'+FD.map(d=>`<th>${rel(d)} 예보</th>`).join('')+'<th>현재</th>';
  $('tb').innerHTML=ORDER.map(r=>{const v=rt(r),g=gradeOf(v);return `<tr data-r="${r}"${r===sel?' style="outline:2px solid var(--acc)"':''}><td>${r}</td>${FD.map(d=>{const t=fc(r,d);return `<td><span style="background:${chip(gIdx(t))}">${t||'–'}</span></td>`}).join('')}<td><span style="background:${chip(g)}">${v??'–'}</span></td></tr>`}).join('');
  $('tb').querySelectorAll('tr').forEach(tr=>tr.addEventListener('click',()=>{sel=tr.dataset.r;draw()}));
+ drawStations();drawSpot(FD);
  chart();
 }
 if(AQ){const ro=new ResizeObserver(chart);ro.observe($('chart'))}
